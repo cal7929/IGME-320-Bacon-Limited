@@ -52,9 +52,13 @@ public class PlayerController : MonoBehaviour
         orbitalCamera.Look(look.ReadValue<Vector2>());
 
         //Interact possesses and un-possesses a host creature
-        if (interact.WasPerformedThisFrame())
+        if (interact.WasPressedThisFrame())
         {
-            possessionHandler.Interact();
+            possessionHandler.InteractPressed();
+        }
+        if (interact.WasReleasedThisFrame())
+        {
+            possessionHandler.InteractReleased();
         }
 
         //Jump only when the button was pressed this frame
@@ -70,6 +74,7 @@ public class PlayerController : MonoBehaviour
 
         if (pause.WasPerformedThisFrame())
         {
+            possessionHandler.InteractReleased();
             IsPaused = true;
 
             pauseContainer.SetActive(true);

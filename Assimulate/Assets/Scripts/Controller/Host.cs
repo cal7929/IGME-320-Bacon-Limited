@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Host : MonoBehaviour
@@ -12,10 +13,11 @@ public class Host : MonoBehaviour
 
     [Header("Possession")]
     //Where the parasite leaves the host from
-    public Vector3 ejectOffset = new Vector3(0f, 2f, 0f); 
+    public Vector3 ejectOffset = new Vector3(0f, 2f, 0f);
     
-    //This is for the eventual "press e to "Assimulate" prompt or whatever we want to do.
     public GameObject prompt;
+
+    public Image assimilateMeter;
 
     public Rigidbody Body { get; private set; }
 
@@ -26,6 +28,7 @@ public class Host : MonoBehaviour
         Body = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
         ShowPrompt(false);
+        SetProgress(0f);
     }
 
     void OnEnable()
@@ -57,6 +60,14 @@ public class Host : MonoBehaviour
         if (prompt != null)
         {
             prompt.SetActive(show);
+        }
+    }
+
+    public void SetProgress(float value)
+    {
+        if (assimilateMeter != null)
+        {
+            assimilateMeter.fillAmount = Mathf.Clamp01(value);
         }
     }
 }

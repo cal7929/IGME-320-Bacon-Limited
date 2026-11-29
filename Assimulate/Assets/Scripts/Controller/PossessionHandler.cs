@@ -20,6 +20,15 @@ public class PossessionHandler : MonoBehaviour
     [SerializeField]
     float parasiteCameraDistance = 2f;
 
+    [SerializeField]
+    float assimilateTime = 0.75f;
+
+    [SerializeField]
+    float unAssimilateTime = 0.75f;
+
+    float holdProgress;
+    bool interactHeld;
+
     /// <summary>
     /// The host currently being possessed. Null while the player is controlling the parasite.
     /// </summary>
@@ -57,26 +66,82 @@ public class PossessionHandler : MonoBehaviour
 
     void Update()
     {
-        //Only look for hosts when you are the parasite
         if (CurrentHost == null)
         {
             UpdateNearbyHost();
+            UpdateAssimilation();
+        }
+        else
+        {
+            UpdateRelease();
         }
     }
 
     /// <summary>
-    /// Called when the interact button is pressed. Possesses, or un-ppossesses a host
+    /// Call when the interact button is pressed down.
+    /// Releases immediately if inside a host, otherwise starts assimilating.
     /// </summary>
-    public void Interact()
+    public void InteractPressed()
     {
-        if (CurrentHost != null)
+        interactHeld = true;
+    }
+
+    /// <summary>
+    /// Call when the interact button is let go. Cancels assimilation.
+    /// </summary>
+    public void InteractReleased()
+    {
+        interactHeld = false;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateRelease()
+    {
+        if (!interactHeld)
+        {
+            if (holdProgress > 0f)
+            {
+                holdProgress = 0f;
+                CurrentHost.SetProgress(0f);
+                CurrentHost.ShowPrompt(false);
+            }
+            return;
+        }
+
+        CurrentHost.ShowPrompt(true);
+        holdProgress += Time.deltaTime / unAssimilateTime;
+        CurrentHost.SetProgress(holdProgress);
+
+        if (holdProgress >= 1f)
         {
             Release();
         }
-        else if (nearbyHost != null)
+    }
+
+    void UpdateAssimilation()
+    {
+        if (nearbyHost == null || !interactHeld)
+        {
+            ResetProgress();
+            return;
+        }
+
+        holdProgress += Time.deltaTime / assimilateTime;
+        nearbyHost.SetProgress(holdProgress);
+
+        if (holdProgress >= 1f)
         {
             Possess(nearbyHost);
         }
+    }
+
+    void ResetProgress()
+    {
+        if (holdProgress == 0f) return;
+        holdProgress = 0f;
+        if (nearbyHost != null) nearbyHost.SetProgress(0f);
     }
 
     /// <summary>
@@ -107,9 +172,14 @@ public class PossessionHandler : MonoBehaviour
         if (nearbyHost != null)
         {
             nearbyHost.ShowPrompt(false);
+            nearbyHost.SetProgress(0f);
         }
 
+        holdProgress = 0f;
+
         nearbyHost = best;
+
+        if (nearbyHost != null) nearbyHost.SetProgress(0f);
 
         //Show the prompt on the new closest host
         if (nearbyHost != null)
@@ -131,6 +201,10 @@ public class PossessionHandler : MonoBehaviour
             Debug.LogWarning(target.name + " has no Movement script, so it can't be possessed.");
             return;
         }
+
+        holdProgress = 0f;      
+        interactHeld = false;   
+        target.SetProgress(0f);
 
         //Remove the prompt after possessing the host
         target.ShowPrompt(false);
@@ -156,6 +230,11 @@ public class PossessionHandler : MonoBehaviour
     /// </summary>
     void Release()
     {
+        CurrentHost.SetProgress(0f);
+        CurrentHost.ShowPrompt(false);
+        holdProgress = 0f;
+        interactHeld = false;
+
         //Return all friction to the creature
         CurrentHost.GetComponent<Movement>().SetFriction(false);
 

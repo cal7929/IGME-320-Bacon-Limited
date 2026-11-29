@@ -427,6 +427,10 @@ PrefabInstance:
       propertyPath: prompt
       value: 
       objectReference: {fileID: 824537859}
+    - target: {fileID: 4870837012017916874, guid: de5e5b8e5953e2e47917ecdea786e7d3, type: 3}
+      propertyPath: assimilateMeter
+      value: 
+      objectReference: {fileID: 362759754}
     - target: {fileID: 6842406845144514366, guid: de5e5b8e5953e2e47917ecdea786e7d3, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.15
@@ -636,6 +640,81 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 297835272}
+  m_CullTransparentMesh: 1
+--- !u!1 &362759752
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 362759753}
+  - component: {fileID: 362759755}
+  - component: {fileID: 362759754}
+  m_Layer: 5
+  m_Name: AssimilateFill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &362759753
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362759752}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 824537860}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &362759754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362759752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 82b80e6b6c7599045b516fd587004435, type: 3}
+  m_Type: 3
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 2
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &362759755
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362759752}
   m_CullTransparentMesh: 1
 --- !u!1 &410087039
 GameObject:
@@ -974,7 +1053,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 362759753}
   m_Father: {fileID: 518727379}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -2256,6 +2336,8 @@ MonoBehaviour:
   possessionRange: 1.5
   parasiteCameraHeight: 0.2
   parasiteCameraDistance: 2
+  assimilateTime: 0.75
+  unAssimilateTime: 0.75
 --- !u!114 &2011911693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2304,6 +2386,10 @@ PrefabInstance:
       propertyPath: prompt
       value: 
       objectReference: {fileID: 824537859}
+    - target: {fileID: 8012857653995498246, guid: 31532c83d0e6dca4e932cf4abe743218, type: 3}
+      propertyPath: assimilateMeter
+      value: 
+      objectReference: {fileID: 362759754}
     - target: {fileID: 8775714405197052148, guid: 31532c83d0e6dca4e932cf4abe743218, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.12
@@ -2447,6 +2533,10 @@ PrefabInstance:
       propertyPath: prompt
       value: 
       objectReference: {fileID: 824537859}
+    - target: {fileID: 3792432718229484308, guid: 3a87f6e2895d24846bd473b72b2f0c26, type: 3}
+      propertyPath: assimilateMeter
+      value: 
+      objectReference: {fileID: 362759754}
     - target: {fileID: 5984836090832958128, guid: 3a87f6e2895d24846bd473b72b2f0c26, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
