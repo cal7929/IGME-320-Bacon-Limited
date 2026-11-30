@@ -212,6 +212,7 @@ public class PossessionHandler : MonoBehaviour
 
         //Make the target host the current host
         CurrentHost = target;
+        CurrentHost.IsPossessed = true;
         CurrentMovement = targetMovement;
 
         //Make the new targets friction 0
@@ -247,7 +248,8 @@ public class PossessionHandler : MonoBehaviour
         //Mark the creature that was just left, mostly for sound purposes
         Host previousHost = CurrentHost;
         Released?.Invoke(previousHost);
-
+    
+        CurrentHost.IsPossessed = false;
         CurrentHost = null;
         CurrentMovement = parasiteMovement;
         FollowParasite();

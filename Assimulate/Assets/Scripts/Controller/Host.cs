@@ -21,6 +21,10 @@ public class Host : MonoBehaviour
 
     public Rigidbody Body { get; private set; }
 
+    [SerializeField]
+    private bool isPossessed;
+    public bool IsPossessed { get { return isPossessed; } set { isPossessed = value; } }
+
     Collider col;
 
     void Awake()
@@ -29,6 +33,7 @@ public class Host : MonoBehaviour
         col = GetComponent<Collider>();
         ShowPrompt(false);
         SetProgress(0f);
+        IsPossessed = false;
     }
 
     void OnEnable()

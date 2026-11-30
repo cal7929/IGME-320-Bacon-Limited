@@ -2782,6 +2782,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: f7eaac2450c69c341874c1f7249a496f, type: 2}
     - target: {fileID: 6700801790986406595, guid: 4262af6fae8daf24cb90f584f82b47b9, type: 3}
+      propertyPath: pushableMass
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700801790986406595, guid: 4262af6fae8daf24cb90f584f82b47b9, type: 3}
       propertyPath: specificPlayer
       value: 
       objectReference: {fileID: 234857233}
