@@ -11,6 +11,10 @@ public class TeleportTo : MonoBehaviour
         {
             switch(sceneNumber)
             {
+                case 1:
+                    SceneManager.LoadScene(2);
+                    break;
+
                 case 2:
                     SceneManager.LoadScene(3);
                     break;
@@ -20,7 +24,7 @@ public class TeleportTo : MonoBehaviour
                     break;
 
                 case 4:
-                    SceneManager.LoadScene(1);
+                    SceneManager.LoadScene(5);
                     break;
             }
         }
