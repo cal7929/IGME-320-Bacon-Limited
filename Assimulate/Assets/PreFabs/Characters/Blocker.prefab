@@ -34,7 +34,7 @@ Transform:
   m_GameObject: {fileID: 2874733275354496159}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.75072, y: 0.55, z: -6.8024807}
+  m_LocalPosition: {x: -14.42, y: 0.92, z: -8.398}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -105,6 +105,8 @@ MonoBehaviour:
   cameraDistance: 5
   ejectOffset: {x: 0, y: 4, z: 0}
   prompt: {fileID: 0}
+  assimilateMeter: {fileID: 0}
+  isPossessed: 0
 --- !u!114 &2079819999538112682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,7 +296,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -3033667219593020291, guid: da041c99f469e63478a267e402cbeaf1, type: 3}
+  - {fileID: 2100000, guid: bac4590180980c34fb2f5100801ed099, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

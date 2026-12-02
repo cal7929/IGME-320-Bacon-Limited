@@ -126,7 +126,7 @@ Transform:
   m_GameObject: {fileID: 6399800286574359731}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.9136724, y: 0.55, z: 4.1866198}
+  m_LocalPosition: {x: -9.6, y: 0.81, z: 6.02}
   m_LocalScale: {x: 0.12, y: 0.12, z: 0.12}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -197,6 +197,8 @@ MonoBehaviour:
   cameraDistance: 5
   ejectOffset: {x: 0, y: 2, z: 0}
   prompt: {fileID: 0}
+  assimilateMeter: {fileID: 0}
+  isPossessed: 0
 --- !u!114 &5683690814469714190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,7 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 091a32eeaded6a547b4f3365089beecd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Airdash
-  dashForce: 1000
+  dashForce: 500
   playerController: {fileID: 0}
 --- !u!114 &6757018349873361670
 MonoBehaviour:
@@ -226,7 +228,7 @@ MonoBehaviour:
   moveSpeed: 4
   turnSpeed: 12
   canJump: 1
-  jumpSpeed: 15
+  jumpSpeed: 11
   gravityMultiplier: 3
   controlledMaterial: {fileID: 13400000, guid: e1e0263d8198a254a855abbd858a6acb, type: 2}
   idleMaterial: {fileID: 0}

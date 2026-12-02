@@ -1966,7 +1966,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1300023232636924533, guid: 2e4cbca80f7480d458c2436c208dae58, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.26
+      value: 0.54
       objectReference: {fileID: 0}
     - target: {fileID: 1300023232636924533, guid: 2e4cbca80f7480d458c2436c208dae58, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1974,7 +1974,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1300023232636924533, guid: 2e4cbca80f7480d458c2436c208dae58, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.71
+      value: -0.394
       objectReference: {fileID: 0}
     - target: {fileID: 1300023232636924533, guid: 2e4cbca80f7480d458c2436c208dae58, type: 3}
       propertyPath: m_LocalRotation.w
@@ -6739,20 +6739,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 1602011416}
     m_Modifications:
     - target: {fileID: 5683690814469714190, guid: 31532c83d0e6dca4e932cf4abe743218, type: 3}
-      propertyPath: dashForce
-      value: 500
-      objectReference: {fileID: 0}
-    - target: {fileID: 5683690814469714190, guid: 31532c83d0e6dca4e932cf4abe743218, type: 3}
       propertyPath: playerController
       value: 
       objectReference: {fileID: 1702689948}
     - target: {fileID: 6399800286574359731, guid: 31532c83d0e6dca4e932cf4abe743218, type: 3}
       propertyPath: m_Name
       value: Movement
-      objectReference: {fileID: 0}
-    - target: {fileID: 6757018349873361670, guid: 31532c83d0e6dca4e932cf4abe743218, type: 3}
-      propertyPath: jumpSpeed
-      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 8012857653995498246, guid: 31532c83d0e6dca4e932cf4abe743218, type: 3}
       propertyPath: prompt
@@ -8817,10 +8809,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Blocker
       objectReference: {fileID: 0}
-    - target: {fileID: 3835544808988395680, guid: de5e5b8e5953e2e47917ecdea786e7d3, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: bac4590180980c34fb2f5100801ed099, type: 2}
     - target: {fileID: 4870837012017916874, guid: de5e5b8e5953e2e47917ecdea786e7d3, type: 3}
       propertyPath: prompt
       value: 

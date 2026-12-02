@@ -175,6 +175,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd196af67311592499298441cb33300d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  specificPlayer: {fileID: 0}
+  specificPlayer: {fileID: 6360692477715376138, guid: 3a87f6e2895d24846bd473b72b2f0c26, type: 3}
   pushableMass: 400
   nonPushableMass: 9999
