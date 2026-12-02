@@ -15,8 +15,7 @@ public class SpawnBoxPusher : MonoBehaviour
     {
         if (!boxSpawned)
         {
-            Debug.Log("Button pressed");
-
+            boxSpawned = true;
             //Change the button to green 
             buttonMesh.material = buttonOn;
 

@@ -26,6 +26,10 @@ public class TeleportTo : MonoBehaviour
                 case 4:
                     SceneManager.LoadScene(5);
                     break;
+
+                case 5:
+                    SceneManager.LoadScene(6);
+                    break;
             }
         }
     }
