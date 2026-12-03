@@ -24,7 +24,17 @@ public class PlayerController : MonoBehaviour
     //Connects to the input action system
     InputAction move, look, jump, interact, reload, pause;
 
-    public bool IsPaused { get; set; }
+    bool isPaused;
+
+    public bool IsPaused
+    {
+        get { return isPaused; }
+        set
+        {
+            isPaused = value;
+            if (possessionHandler != null) possessionHandler.SetPaused(value);
+        }
+    }
 
     void Awake()
     {
@@ -76,6 +86,12 @@ public class PlayerController : MonoBehaviour
         {
             possessionHandler.InteractReleased();
             IsPaused = true;
+
+            if (possessionHandler.CurrentHost != null)
+            {
+                possessionHandler.CurrentHost.AssimulatingPrompt(false);
+                possessionHandler.CurrentHost.UnAssimulatingPrompt(false);
+            }
 
             pauseContainer.SetActive(true);
             Time.timeScale = 0;

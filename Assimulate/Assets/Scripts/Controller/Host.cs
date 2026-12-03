@@ -16,8 +16,10 @@ public class Host : MonoBehaviour
     public Vector3 ejectOffset = new Vector3(0f, 2f, 0f);
     
     public GameObject prompt;
+    public GameObject prompt1;
 
     public Image assimilateMeter;
+    public Image assimilateMeter1;
 
     public Rigidbody Body { get; private set; }
 
@@ -31,8 +33,9 @@ public class Host : MonoBehaviour
     {
         Body = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
-        ShowPrompt(false);
-        SetProgress(0f);
+        AssimulatingPrompt(false);
+        UnAssimulatingPrompt(false);
+        SetMeterProgress(0f);
         IsPossessed = false;
     }
 
@@ -54,13 +57,13 @@ public class Host : MonoBehaviour
     public float DistanceTo(Vector3 point)
     {
         return Vector3.Distance(col.ClosestPoint(point), point);
-    }      
+    }
 
     /// <summary>
     /// Shows the interact prompt on creatures the parasite can possess
     /// </summary>
     /// <param name="show"></param>
-    public void ShowPrompt(bool show)
+    public void AssimulatingPrompt(bool show)
     {
         if (prompt != null)
         {
@@ -68,11 +71,40 @@ public class Host : MonoBehaviour
         }
     }
 
-    public void SetProgress(float value)
+    /// <summary>
+    /// Shows the interact prompt on creatures the parasite can possess
+    /// </summary>
+    /// <param name="show"></param>
+    public void UnAssimulatingPrompt(bool show)
     {
+        if (prompt1 != null)
+        {
+            prompt1.SetActive(show);
+        }
+    }
+
+    public void SetMeterProgress(float value)
+    {
+        value = Mathf.Clamp01(value);
+
         if (assimilateMeter != null)
         {
-            assimilateMeter.fillAmount = Mathf.Clamp01(value);
+            assimilateMeter.fillAmount = value;
         }
+
+        if (assimilateMeter1 != null)
+        {
+            assimilateMeter1.fillAmount = value;
+        }
+    }
+
+    /// <summary>
+    /// Hides both prompts and empties the meters. Used while the game is paused.
+    /// </summary>
+    public void HideAllPrompts()
+    {
+        AssimulatingPrompt(false);
+        UnAssimulatingPrompt(false);
+        SetMeterProgress(0f);
     }
 }

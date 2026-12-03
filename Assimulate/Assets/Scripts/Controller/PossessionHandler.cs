@@ -1,3 +1,4 @@
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 
 /// <summary>
@@ -42,6 +43,8 @@ public class PossessionHandler : MonoBehaviour
     Movement parasiteMovement;
     Host nearbyHost;
 
+    bool isPaused;
+
     //Events for primarily sound effect purposes,
     //these can be used by other scripts to trigger stuff when the specific event happens.
     public event System.Action<Host> Possessed;
@@ -69,7 +72,7 @@ public class PossessionHandler : MonoBehaviour
         if (CurrentHost == null)
         {
             UpdateNearbyHost();
-            UpdateAssimilation();
+            UpdateAssimulation();
         }
         else
         {
@@ -94,9 +97,6 @@ public class PossessionHandler : MonoBehaviour
         interactHeld = false;
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
     void UpdateRelease()
     {
         if (!interactHeld)
@@ -104,15 +104,15 @@ public class PossessionHandler : MonoBehaviour
             if (holdProgress > 0f)
             {
                 holdProgress = 0f;
-                CurrentHost.SetProgress(0f);
-                CurrentHost.ShowPrompt(false);
+                CurrentHost.SetMeterProgress(0f);
+                CurrentHost.UnAssimulatingPrompt(false);
             }
             return;
         }
 
-        CurrentHost.ShowPrompt(true);
+        CurrentHost.UnAssimulatingPrompt(true);
         holdProgress += Time.deltaTime / unAssimilateTime;
-        CurrentHost.SetProgress(holdProgress);
+        CurrentHost.SetMeterProgress(holdProgress);
 
         if (holdProgress >= 1f)
         {
@@ -120,7 +120,7 @@ public class PossessionHandler : MonoBehaviour
         }
     }
 
-    void UpdateAssimilation()
+    void UpdateAssimulation()
     {
         if (nearbyHost == null || !interactHeld)
         {
@@ -129,7 +129,7 @@ public class PossessionHandler : MonoBehaviour
         }
 
         holdProgress += Time.deltaTime / assimilateTime;
-        nearbyHost.SetProgress(holdProgress);
+        nearbyHost.SetMeterProgress(holdProgress);
 
         if (holdProgress >= 1f)
         {
@@ -141,7 +141,7 @@ public class PossessionHandler : MonoBehaviour
     {
         if (holdProgress == 0f) return;
         holdProgress = 0f;
-        if (nearbyHost != null) nearbyHost.SetProgress(0f);
+        if (nearbyHost != null) nearbyHost.SetMeterProgress(0f);
     }
 
     /// <summary>
@@ -171,20 +171,20 @@ public class PossessionHandler : MonoBehaviour
         //Hide the old host's prompt so multiple aren't on screen at the same time
         if (nearbyHost != null)
         {
-            nearbyHost.ShowPrompt(false);
-            nearbyHost.SetProgress(0f);
+            nearbyHost.AssimulatingPrompt(false);
+            nearbyHost.SetMeterProgress(0f);
         }
 
         holdProgress = 0f;
 
         nearbyHost = best;
 
-        if (nearbyHost != null) nearbyHost.SetProgress(0f);
+        if (nearbyHost != null) nearbyHost.SetMeterProgress(0f);
 
         //Show the prompt on the new closest host
         if (nearbyHost != null)
         {
-            nearbyHost.ShowPrompt(true);
+            nearbyHost.AssimulatingPrompt(true);
         }
     }
 
@@ -204,10 +204,11 @@ public class PossessionHandler : MonoBehaviour
 
         holdProgress = 0f;      
         interactHeld = false;   
-        target.SetProgress(0f);
+        target.SetMeterProgress(0f);
 
         //Remove the prompt after possessing the host
-        target.ShowPrompt(false);
+        target.AssimulatingPrompt(false);
+        target.UnAssimulatingPrompt(false);
         nearbyHost = null;
 
         //Make the target host the current host
@@ -231,8 +232,9 @@ public class PossessionHandler : MonoBehaviour
     /// </summary>
     void Release()
     {
-        CurrentHost.SetProgress(0f);
-        CurrentHost.ShowPrompt(false);
+        CurrentHost.SetMeterProgress(0f);
+        CurrentHost.AssimulatingPrompt(false);
+        CurrentHost.UnAssimulatingPrompt(false);
         holdProgress = 0f;
         interactHeld = false;
 
@@ -253,10 +255,34 @@ public class PossessionHandler : MonoBehaviour
         CurrentHost = null;
         CurrentMovement = parasiteMovement;
         FollowParasite();
+
     }
 
     void FollowParasite()
     {
         orbitalCamera.Follow(parasite.transform, parasiteCameraHeight, parasiteCameraDistance);
+    }
+
+    /// <summary>
+    /// Called by PlayerController when the pause state changes.
+    /// While paused every prompt and meter is hidden and nothing updates.
+    /// </summary>
+    public void SetPaused(bool value)
+    {
+        if (isPaused == value) return;
+        isPaused = value;
+
+        holdProgress = 0f;
+        interactHeld = false;
+
+        if (isPaused)
+        {
+            if (CurrentHost != null) CurrentHost.HideAllPrompts();
+            if (nearbyHost != null) nearbyHost.HideAllPrompts();
+        }
+        else if (CurrentHost == null && nearbyHost != null)
+        {
+            nearbyHost.AssimulatingPrompt(true);
+        }
     }
 }
