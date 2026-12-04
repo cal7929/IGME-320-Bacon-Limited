@@ -415,7 +415,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 800167135}
         m_TargetAssemblyTypeName: LevelSelector, Assembly-CSharp
-        m_MethodName: StartLevel3
+        m_MethodName: StartLevel4
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2535,7 +2535,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 800167135}
         m_TargetAssemblyTypeName: LevelSelector, Assembly-CSharp
-        m_MethodName: StartLevel3
+        m_MethodName: StartTutorial
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

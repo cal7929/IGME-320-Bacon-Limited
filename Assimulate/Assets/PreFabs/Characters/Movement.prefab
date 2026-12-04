@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -3033667219593020291, guid: e14c536fbe6cab14baa477f246fcd305, type: 3}
+  - {fileID: 2100000, guid: b271326dea9de52429671627c867ab5d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -197,7 +197,9 @@ MonoBehaviour:
   cameraDistance: 5
   ejectOffset: {x: 0, y: 2, z: 0}
   prompt: {fileID: 0}
+  prompt1: {fileID: 0}
   assimilateMeter: {fileID: 0}
+  assimilateMeter1: {fileID: 0}
   isPossessed: 0
 --- !u!114 &5683690814469714190
 MonoBehaviour:
