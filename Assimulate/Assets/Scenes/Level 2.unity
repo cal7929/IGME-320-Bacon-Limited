@@ -1519,10 +1519,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Blocker (New)
       objectReference: {fileID: 0}
-    - target: {fileID: 3835544808988395680, guid: de5e5b8e5953e2e47917ecdea786e7d3, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: bac4590180980c34fb2f5100801ed099, type: 2}
     - target: {fileID: 4870837012017916874, guid: de5e5b8e5953e2e47917ecdea786e7d3, type: 3}
       propertyPath: prompt
       value: 
@@ -1531,10 +1527,6 @@ PrefabInstance:
       propertyPath: prompt1
       value: 
       objectReference: {fileID: 971121405}
-    - target: {fileID: 4870837012017916874, guid: de5e5b8e5953e2e47917ecdea786e7d3, type: 3}
-      propertyPath: ejectOffset.y
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 4870837012017916874, guid: de5e5b8e5953e2e47917ecdea786e7d3, type: 3}
       propertyPath: assimilateMeter
       value: 
@@ -6964,22 +6956,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1426664054}
     m_Modifications:
-    - target: {fileID: 1924656263839875668, guid: 3a87f6e2895d24846bd473b72b2f0c26, type: 3}
-      propertyPath: m_Size.x
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1924656263839875668, guid: 3a87f6e2895d24846bd473b72b2f0c26, type: 3}
-      propertyPath: m_Size.z
-      value: 1.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 1924656263839875668, guid: 3a87f6e2895d24846bd473b72b2f0c26, type: 3}
-      propertyPath: m_Center.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1924656263839875668, guid: 3a87f6e2895d24846bd473b72b2f0c26, type: 3}
-      propertyPath: m_Center.z
-      value: 0.2
-      objectReference: {fileID: 0}
     - target: {fileID: 3792432718229484308, guid: 3a87f6e2895d24846bd473b72b2f0c26, type: 3}
       propertyPath: prompt
       value: 

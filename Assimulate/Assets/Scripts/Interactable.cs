@@ -6,6 +6,7 @@ public class Interactable : MonoBehaviour
     [SerializeField] private float pushableMass = 1f;
     [SerializeField] private float nonPushableMass = 1f;
 
+    private Vector3 originalPosition;
     private Collider triggerCollider;
     private Rigidbody rb;
 
@@ -13,6 +14,7 @@ public class Interactable : MonoBehaviour
     {
         triggerCollider = GetComponents<Collider>()[1];
         rb = GetComponent<Rigidbody>();
+        originalPosition = transform.position;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -30,9 +32,11 @@ public class Interactable : MonoBehaviour
     }
 
 
-    public void OnInteract()
+    public void OnDestroy()
     {
         //implement later
+        rb.transform.position = originalPosition;
+        rb.rotation = Quaternion.identity;
     }
 
 }

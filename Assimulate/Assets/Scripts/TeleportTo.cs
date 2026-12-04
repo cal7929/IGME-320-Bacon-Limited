@@ -28,7 +28,7 @@ public class TeleportTo : MonoBehaviour
                     break;
 
                 case 5:
-                    SceneManager.LoadScene(6);
+                    SceneManager.LoadScene(0);
                     break;
             }
         }

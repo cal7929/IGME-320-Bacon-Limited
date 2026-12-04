@@ -48,10 +48,19 @@ public class Laser : MonoBehaviour
             isBeingBlockedByImmune = false;
 
             // Check if the laser hit a Player or box
-            if (rayHit.collider.CompareTag("Player") || rayHit.collider.CompareTag("InteractableObj"))
+            if (rayHit.collider.CompareTag("Player"))
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
                 return;
+            }
+            if (rayHit.collider.CompareTag("InteractableObj"))
+            {
+                //call OnDestroy on the Interactable script
+                Interactable interactableScript = rayHit.collider.GetComponent<Interactable>();
+                if (interactableScript != null)
+                {
+                    interactableScript.OnDestroy();
+                }
             }
 
         }

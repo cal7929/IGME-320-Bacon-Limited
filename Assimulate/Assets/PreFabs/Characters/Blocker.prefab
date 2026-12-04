@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3918629166213656138}
   - component: {fileID: 4870837012017916874}
   - component: {fileID: 2079819999538112682}
+  - component: {fileID: 3215716738308935599}
   - component: {fileID: 3109144459481309628}
   - component: {fileID: 4819424484030530630}
   - component: {fileID: 3199642123524813246}
@@ -105,7 +106,9 @@ MonoBehaviour:
   cameraDistance: 5
   ejectOffset: {x: 0, y: 4, z: 0}
   prompt: {fileID: 0}
+  prompt1: {fileID: 0}
   assimilateMeter: {fileID: 0}
+  assimilateMeter1: {fileID: 0}
   isPossessed: 0
 --- !u!114 &2079819999538112682
 MonoBehaviour:
@@ -126,6 +129,20 @@ MonoBehaviour:
   gravityMultiplier: 1
   controlledMaterial: {fileID: 13400000, guid: e1e0263d8198a254a855abbd858a6acb, type: 2}
   idleMaterial: {fileID: 0}
+--- !u!114 &3215716738308935599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2874733275354496159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7341907abd2284545b9c4a5726d5df1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharPush
+  pushableMass: 100
+  nonPushableMass: 9999999
 --- !u!114 &3109144459481309628
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 8012857653995498246}
   - component: {fileID: 5683690814469714190}
   - component: {fileID: 6757018349873361670}
+  - component: {fileID: 6361455521184120450}
   - component: {fileID: 6836537631156608594}
   - component: {fileID: 8474367384119098058}
   - component: {fileID: 2135889120162090946}
@@ -125,7 +126,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6399800286574359731}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.6, y: 0.81, z: 6.02}
   m_LocalScale: {x: 0.12, y: 0.12, z: 0.12}
   m_ConstrainProportionsScale: 0
@@ -234,6 +235,20 @@ MonoBehaviour:
   gravityMultiplier: 3
   controlledMaterial: {fileID: 13400000, guid: e1e0263d8198a254a855abbd858a6acb, type: 2}
   idleMaterial: {fileID: 0}
+--- !u!114 &6361455521184120450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6399800286574359731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7341907abd2284545b9c4a5726d5df1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharPush
+  pushableMass: 100
+  nonPushableMass: 9999999
 --- !u!114 &6836537631156608594
 MonoBehaviour:
   m_ObjectHideFlags: 0
