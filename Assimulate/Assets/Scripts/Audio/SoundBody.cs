@@ -33,24 +33,6 @@ public class SoundBody : MonoBehaviour
     SoundSet _dashSoundSet;
     SoundSet _laserSoundSet;
 
-
-    //for laser blocking
-    private bool _isBlockingLaser = false;
-    public bool IsBlockingLaser
-    {
-        get => _isBlockingLaser; 
-        set
-        {
-            //if the value has been changed to true after being false, play laser block sound
-            if(_isBlockingLaser == false && value == true)
-            {
-                OnLaserTouchSound();
-            }
-            _isBlockingLaser = value;
-        }
-    }
-
-
     void Awake()
     {
         _body = GetComponent<Rigidbody>();

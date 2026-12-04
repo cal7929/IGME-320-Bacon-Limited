@@ -10,6 +10,9 @@ public class Laser : MonoBehaviour
     [SerializeField] private GameObject ImmunePlayer;
     [SerializeField] private UnityEvent OnHitTarget;
 
+    //true when being blocked this tick
+    private bool isBeingBlockedByImmune = false;
+
     private RaycastHit rayHit;
     private Ray ray;
 
@@ -31,13 +34,18 @@ public class Laser : MonoBehaviour
             // Check if the laser hit the immune player
             if (rayHit.collider.gameObject == ImmunePlayer)
             {
-                //Play the laser block sound from the block guy
-                ImmunePlayer.GetComponent<SoundBody>().IsBlockingLaser = true;
+                //if last frame was not being blocked but is not (just blocked this frame)
+                if(isBeingBlockedByImmune == false)
+                {
+                    //Increase amount of lasers being blocked
+                    ImmunePlayer.GetComponent<SoundBody>().OnLaserTouchSound();
+                }
+                isBeingBlockedByImmune = true;
                 return;
             }
 
-            //if is nothing is blocking laser, set to blocking to false for sounds
-            ImmunePlayer.GetComponent<SoundBody>().IsBlockingLaser = false;
+            //if it gets here, it is not being blocked by immune
+            isBeingBlockedByImmune = false;
 
             // Check if the laser hit a Player or box
             if (rayHit.collider.CompareTag("Player") || rayHit.collider.CompareTag("InteractableObj"))
@@ -51,9 +59,6 @@ public class Laser : MonoBehaviour
         {
             lineRenderer.SetPosition(0, transform.position);
             lineRenderer.SetPosition(1, transform.position + transform.forward * laserDistance);
-
-            //if is nothing is blocking laser, set to blocking to false for sounds
-            ImmunePlayer.GetComponent<SoundBody>().IsBlockingLaser = false;
         }
     }
 
