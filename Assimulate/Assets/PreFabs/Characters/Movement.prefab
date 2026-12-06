@@ -214,7 +214,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 091a32eeaded6a547b4f3365089beecd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Airdash
-  dashForce: 500
+  dashForce: 1000
   playerController: {fileID: 0}
 --- !u!114 &6757018349873361670
 MonoBehaviour:
