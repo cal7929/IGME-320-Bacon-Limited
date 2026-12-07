@@ -3263,7 +3263,7 @@ GameObject:
   - component: {fileID: 343833860}
   - component: {fileID: 343833859}
   - component: {fileID: 343833858}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ceiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
